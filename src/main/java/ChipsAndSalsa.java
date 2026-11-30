@@ -1,0 +1,18 @@
+public class ChipsAndSalsa implements Items {
+
+    private static final double SALSA_PRICE = 1.50;
+
+    public ChipsAndSalsa() {
+    }
+
+    //region Getters and Setters
+    public String getName() {
+        return "Chips and Salsa";
+    }
+    public double getPrice() {
+        return SALSA_PRICE;
+    }
+    //endregion
+}
+
+

@@ -61,6 +61,15 @@ public class Main {
         Meat meat1 = new Meat("Al Pastor", false, TacoType.BURRITO);
         System.out.println(meat1.getName());
         System.out.printf("%.2f", meat1.getPrice());
+        System.out.println();
+        System.out.println();
+
+        //Testing Cheese
+        Cheese cheese1 = new Cheese("Queso Fresco", false, TacoType.SINGLE);
+        System.out.println(cheese1.getName());
+        System.out.printf("%.2f", cheese1.getPrice());
+        System.out.println();
+        System.out.println();
 
     }
 }

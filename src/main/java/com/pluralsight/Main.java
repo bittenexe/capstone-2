@@ -32,25 +32,35 @@ public class Main {
         //Testing com.pluralsight.Toppings
         RegularToppings toppings1 = new RegularToppings("Lettuce");
         System.out.println(toppings1.getName());
-        System.out.println(toppings1.getPrice());
+        System.out.printf("%.2f", toppings1.getPrice());
+        System.out.println();
         System.out.println();
 
 
         //Testing Sauces
         Sauce sauce1 = new Sauce(SalsaType.SALSA_VERDE);
         System.out.println(sauce1.getName());
-        System.out.println(sauce1.getPrice());
+        System.out.printf("%.2f", sauce1.getPrice());
+        System.out.println();
         System.out.println();
 
         Sauce sauce2 = new Sauce((SalsaType.EXTRA_HOT));
         System.out.println(sauce2.getName());
-        System.out.println(sauce2.getPrice());
+        System.out.printf("%.2f", sauce2.getPrice());
+        System.out.println();
         System.out.println();
 
         //Testing Sides
         Sides side1 = new Sides("Crema");
         System.out.println(side1.getName());
-        System.out.println(side1.getPrice());
+        System.out.printf("%.2f", side1.getPrice());
+        System.out.println();
+        System.out.println();
+
+        //Testing Meat
+        Meat meat1 = new Meat("Al Pastor", false, TacoType.BURRITO);
+        System.out.println(meat1.getName());
+        System.out.printf("%.2f", meat1.getPrice());
 
     }
 }

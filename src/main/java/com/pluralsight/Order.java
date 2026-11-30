@@ -9,7 +9,6 @@ public class Order {
         this.drinks.add(drinkChoice);
     }
 
-
     public double getTotal() {
         double total = 0;
 

@@ -1,3 +1,5 @@
+package com.pluralsight;
+
 public class DrinkChoice implements Items {
 
     private String name;

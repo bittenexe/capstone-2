@@ -1,3 +1,5 @@
+package com.pluralsight;
+
 public class Main {
     public static void main(String[] args) {
 
@@ -27,7 +29,7 @@ public class Main {
         System.out.println();
         System.out.println();
 
-        //Testing Toppings
+        //Testing com.pluralsight.Toppings
         RegularToppings toppings1 = new RegularToppings("Lettuce");
         System.out.println(toppings1.getName());
         System.out.println(toppings1.getPrice());
@@ -38,5 +40,11 @@ public class Main {
         Sauce sauce1 = new Sauce(SalsaType.SALSA_VERDE);
         System.out.println(sauce1.getName());
         System.out.println(sauce1.getPrice());
+        System.out.println();
+
+        Sauce sauce2 = new Sauce((SalsaType.EXTRA_HOT));
+        System.out.println(sauce2.getName());
+        System.out.println(sauce2.getPrice());
+
     }
 }

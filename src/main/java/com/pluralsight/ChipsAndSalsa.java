@@ -1,3 +1,5 @@
+package com.pluralsight;
+
 public class ChipsAndSalsa implements Items {
 
     private static final double SALSA_PRICE = 1.50;

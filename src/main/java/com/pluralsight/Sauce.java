@@ -1,3 +1,5 @@
+package com.pluralsight;
+
 public class Sauce extends Toppings {
 
     public Sauce(SalsaType salsa) {

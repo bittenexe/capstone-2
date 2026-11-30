@@ -45,6 +45,12 @@ public class Main {
         Sauce sauce2 = new Sauce((SalsaType.EXTRA_HOT));
         System.out.println(sauce2.getName());
         System.out.println(sauce2.getPrice());
+        System.out.println();
+
+        //Testing Sides
+        Sides side1 = new Sides("Crema");
+        System.out.println(side1.getName());
+        System.out.println(side1.getPrice());
 
     }
 }

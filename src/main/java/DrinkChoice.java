@@ -12,11 +12,9 @@ public class DrinkChoice implements Items {
     public String getName() {
         return name;
     }
-
     public DrinkSize getSize() {
         return size;
     }
-
     public double getPrice() {
 
         if (size == DrinkSize.SMALL) {

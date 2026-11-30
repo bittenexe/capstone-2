@@ -1,7 +1,7 @@
 public enum SalsaType {
-    SALSAVERDE,
-    SALSAROJA,
+    SALSA_VERDE,
+    SALSA_ROJA,
     CHIPOTLE,
     HABANERO,
-    EXTRAHOT,
+    EXTRA_HOT,
 }

@@ -1,19 +1,42 @@
 public class Main {
     public static void main(String[] args) {
 
+        // Testing Drinks
         DrinkChoice firstDrink = new DrinkChoice("Coke ", (DrinkSize.SMALL));
-        System.out.print(firstDrink.getName());
+        System.out.println(firstDrink.getName());
         System.out.printf("%.2f", firstDrink.getPrice());
+        System.out.println();
         System.out.println();
 
         DrinkChoice secondDrink = new DrinkChoice("Dr.Pepper ", (DrinkSize.MEDIUM));
-        System.out.print(secondDrink.getName());
+        System.out.println(secondDrink.getName());
         System.out.printf("%.2f", secondDrink.getPrice());
+        System.out.println();
         System.out.println();
 
         DrinkChoice thirdDrink = new DrinkChoice("Pepsi ", (DrinkSize.LARGE));
-        System.out.print(thirdDrink.getName());
+        System.out.println(thirdDrink.getName());
         System.out.printf("%.2f", thirdDrink.getPrice());
+        System.out.println();
+        System.out.println();
 
+        //Testing Chips
+        ChipsAndSalsa firstChips = new ChipsAndSalsa();
+        System.out.println(firstChips.getName());
+        System.out.printf("%.2f", firstChips.getPrice());
+        System.out.println();
+        System.out.println();
+
+        //Testing Toppings
+        RegularToppings toppings1 = new RegularToppings("Lettuce");
+        System.out.println(toppings1.getName());
+        System.out.println(toppings1.getPrice());
+        System.out.println();
+
+
+        //Testing Sauces
+        Sauce sauce1 = new Sauce(SalsaType.SALSA_VERDE);
+        System.out.println(sauce1.getName());
+        System.out.println(sauce1.getPrice());
     }
 }

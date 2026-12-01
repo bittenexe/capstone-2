@@ -3,20 +3,31 @@ package com.pluralsight;
 import java.util.ArrayList;
 
 public class Order {
-    private ArrayList<DrinkChoice> drinks = new ArrayList<>();
 
-    public void addDrink(DrinkChoice drinkChoice) {
-        this.drinks.add(drinkChoice);
+    private ArrayList<Items> items = new ArrayList<>();
+
+    public void addItems(Items item) {
+        this.items.add(item);
     }
 
+    //region Getters and this.isEmpty()
     public double getTotal() {
         double total = 0;
 
-        for(DrinkChoice d : this.drinks) {
-            total += d.getPrice();
+        for (Items i : this.items) {
+            total += i.getPrice();
         }
 
         return total;
     }
+
+    public ArrayList<Items> getItems() {
+        return this.items;
+    }
+
+    public boolean isEmpty() {
+        return this.items.isEmpty();
+    }
+    //endregion
 
 }

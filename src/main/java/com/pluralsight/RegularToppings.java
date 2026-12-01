@@ -6,8 +6,11 @@ public class RegularToppings extends Toppings {
         super(name);
     }
 
+    //region getPrice
+    @Override
     public double getPrice() {
         return 0;
     }
+    //endregion
 }
 

@@ -8,9 +8,12 @@ public class ChipsAndSalsa implements Items {
     }
 
     //region Getters and Setters
+    @Override
     public String getName() {
         return "Chips and Salsa";
     }
+
+    @Override
     public double getPrice() {
         return SALSA_PRICE;
     }

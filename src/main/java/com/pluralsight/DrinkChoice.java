@@ -11,19 +11,22 @@ public class DrinkChoice implements Items {
     }
 
     //region Getters and Setters
+    @Override
     public String getName() {
-        return name;
+        return this.name;
     }
     public DrinkSize getSize() {
-        return size;
+        return this.size;
     }
+
+    @Override
     public double getPrice() {
 
-        if (size == DrinkSize.SMALL) {
+        if (this.size == DrinkSize.SMALL) {
             return 2.00;
-        } else if (size == DrinkSize.MEDIUM) {
+        } else if (this.size == DrinkSize.MEDIUM) {
             return 2.50;
-        } else if (size == DrinkSize.LARGE) {
+        } else if (this.size == DrinkSize.LARGE) {
             return 3.00;
         }
         return 0;

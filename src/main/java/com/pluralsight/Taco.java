@@ -15,30 +15,34 @@ public class Taco implements Items {
     }
 
     public void addTopping(Toppings topping) {
-        toppings.add(topping);
+        this.toppings.add(topping);
     }
 
     public ArrayList<Toppings> getToppings() {
-        return toppings;
+        return this.toppings;
+
     }
 
+    //region Getters
+    @Override
     public String getName() {
-        return taco.name();
+        return this.taco.name();
     }
 
+    @Override
     public double getPrice() {
 
         double totalPrice = 0.00;
 
-        if (taco == TacoType.SINGLE) {
+        if (this.taco == TacoType.SINGLE) {
             totalPrice = 3.50;
         }
 
-        if (taco == TacoType.PLATE) {
+        if (this.taco == TacoType.PLATE) {
                 totalPrice = 5.00;
         }
 
-        if (taco == TacoType.BURRITO) {
+        if (this.taco == TacoType.BURRITO) {
                 totalPrice = 8.50;
         }
 
@@ -48,6 +52,7 @@ public class Taco implements Items {
         return totalPrice;
 
         }
-    }
+        //endregion
+}
 
 

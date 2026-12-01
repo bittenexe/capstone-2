@@ -7,23 +7,24 @@ public class Meat extends PremiumToppings {
 
     }
 
-    //region Getters and Setters
+    //region getPrice()
+    @Override
     public double getPrice() {
 
-        if (getTaco() == TacoType.SINGLE) {
+        if (this.getTaco() == TacoType.SINGLE) {
             if (isExtra()) {
                 return 1.00 + .50;
         }
             return 1.00;
 
-        } else if (getTaco() == TacoType.PLATE) {
-            if (isExtra()) {
+        } else if (this.getTaco() == TacoType.PLATE) {
+            if (this.isExtra()) {
                 return 2.00 + 1.00;
             }
             return 2.00;
 
-        } else if (getTaco() == TacoType.BURRITO) {
-            if (isExtra()) {
+        } else if (this.getTaco() == TacoType.BURRITO) {
+            if (this.isExtra()) {
                 return 3.00 + 1.50;
             }
             return 3.00;
@@ -31,7 +32,9 @@ public class Meat extends PremiumToppings {
 
         return 0;
         }
-    }
-    //endregion
+        //endregion
+}
+
+
 
 

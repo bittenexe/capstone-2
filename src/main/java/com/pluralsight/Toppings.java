@@ -1,8 +1,8 @@
 package com.pluralsight;
 
 public abstract class Toppings {
-    private String name;
 
+    private String name;
     public Toppings(String name) {
         this.name = name;
     }

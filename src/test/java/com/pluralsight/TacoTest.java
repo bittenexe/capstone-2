@@ -1,7 +1,6 @@
 package com.pluralsight;
 
 import org.junit.jupiter.api.Test;
-
 import static org.junit.jupiter.api.Assertions.*;
 
 class TacoTest {
@@ -25,7 +24,7 @@ class TacoTest {
        assertEquals(8.50,taco1.getPrice(), 0.001 );
     }
 
-    //Creating taco objects and calling addTopping() to pass meat and cheese objects as arguments
+    // Creating taco objects and calling addTopping() to pass Meat and Cheese objects as arguments
     @ Test
     public void testTacoWithToppings() {
        Taco taco1 = new Taco(TacoType.SINGLE, ShellType.CORN);

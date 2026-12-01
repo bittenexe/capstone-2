@@ -1,0 +1,26 @@
+package com.pluralsight;
+
+import org.junit.jupiter.api.Test;
+
+import static org.junit.jupiter.api.Assertions.*;
+
+class CheeseTest {
+
+    @Test
+    public void testSingleCheesePrice() {
+        Cheese cheese1 = new Cheese("Queso fresco", false, TacoType.SINGLE);
+        assertEquals(0.75, cheese1.getPrice(), 0.001);
+    }
+
+    @Test
+    public void testPlateCheesePrice() {
+        Cheese cheese1 = new Cheese("Oaxaca", false, TacoType.PLATE);
+        assertEquals(1.50, cheese1.getPrice(), 0.001);
+    }
+
+    @Test
+    public void testBurritoCheesePrice() {
+        Cheese cheese1 = new Cheese("Cotija", false, TacoType.BURRITO);
+        assertEquals(2.25, cheese1.getPrice(), 0.001);
+    }
+}

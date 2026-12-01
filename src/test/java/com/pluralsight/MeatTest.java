@@ -11,4 +11,16 @@ class MeatTest {
         assertEquals(1.00, meat1.getPrice(), 0.001);
     }
 
+    @Test
+    public void testPlateMeatPrice() {
+        Meat meat1 = new Meat("Pollo", false, TacoType.PLATE);
+        assertEquals(2.00, meat1.getPrice(), 0.001);
+    }
+
+    @Test
+    public void testBurritoMeatPrice() {
+        Meat meat1 = new Meat("Chorizo", false, TacoType.BURRITO);
+        assertEquals(3.00, meat1.getPrice(), 0.001);
+    }
+
 }

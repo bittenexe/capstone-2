@@ -16,7 +16,7 @@ class OrderTest {
     @Test
     void testSingleDrinkOrderTotal () {
         Order order1 = new Order();
-        DrinkChoice drink1 = new DrinkChoice("Coke", DrinkSize.LARGE);
+        DrinkChoice drink1 = new DrinkChoice("Coke", Size.LARGE);
 
         order1.addItems(drink1);
 
@@ -27,7 +27,7 @@ class OrderTest {
     @Test
     void testDoubleOrderTotal () {
         Order order2 = new Order();
-        DrinkChoice drink2 = new DrinkChoice("Lemonade", DrinkSize.SMALL);
+        DrinkChoice drink2 = new DrinkChoice("Lemonade", Size.SMALL);
         Taco taco = new Taco(TacoType.SINGLE, ShellType.CORN);
 
         order2.addItems(drink2);

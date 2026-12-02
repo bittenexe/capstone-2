@@ -3,9 +3,9 @@ package com.pluralsight;
 public class DrinkChoice implements Items {
 
     private String name;
-    private DrinkSize size;
+    private Size size;
 
-    public DrinkChoice(String name, DrinkSize size) {
+    public DrinkChoice(String name, Size size) {
         this.name = name;
         this.size = size;
     }
@@ -15,18 +15,18 @@ public class DrinkChoice implements Items {
     public String getName() {
         return this.name;
     }
-    public DrinkSize getSize() {
+    public Size getSize() {
         return this.size;
     }
 
     @Override
     public double getPrice() {
 
-        if (this.size == DrinkSize.SMALL) {
+        if (this.size == Size.SMALL) {
             return 2.00;
-        } else if (this.size == DrinkSize.MEDIUM) {
+        } else if (this.size == Size.MEDIUM) {
             return 2.50;
-        } else if (this.size == DrinkSize.LARGE) {
+        } else if (this.size == Size.LARGE) {
             return 3.00;
         }
         return 0;

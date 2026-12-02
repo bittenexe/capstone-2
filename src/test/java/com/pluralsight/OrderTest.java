@@ -12,6 +12,7 @@ class OrderTest {
         assertEquals(0.0, order.getTotal() , .001);
     }
 
+    // Testing addItems() to add DrinkChoice into the ArrayList<Items>
     @Test
     void testSingleDrinkOrderTotal () {
         Order order1 = new Order();
@@ -22,6 +23,7 @@ class OrderTest {
         assertEquals(3.00, order1.getTotal(), .001);
     }
 
+    // Testing addItems() to add DrinkChoice and Taco into the ArrayList<Items>
     @Test
     void testDoubleOrderTotal () {
         Order order2 = new Order();
@@ -33,6 +35,4 @@ class OrderTest {
 
         assertEquals(5.50, order2.getTotal(), .001);
     }
-
-
 }

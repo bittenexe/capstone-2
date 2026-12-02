@@ -1,6 +1,6 @@
 package com.pluralsight;
 
-public enum DrinkSize {
+public enum Size {
 
     SMALL,
     MEDIUM,

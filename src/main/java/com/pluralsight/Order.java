@@ -1,6 +1,9 @@
 package com.pluralsight;
 
-import java.util.ArrayList;
+import java.util.*;
+import java.io.*;
+import java.time.*;
+import java.time.format.DateTimeFormatter;
 
 public class Order {
 
@@ -30,4 +33,35 @@ public class Order {
     }
     //endregion
 
+    //region saveReceipt()
+    public void saveReceipt() {
+        LocalDateTime today = LocalDateTime.now();
+        DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyyMMdd-HHmmss");
+        String fileName = today.format(formatter) + ".txt";
+
+        try {
+            FileWriter fileWriter = new FileWriter(fileName);
+            BufferedWriter writer = new BufferedWriter(fileWriter);
+
+            writer.write("Tacolicious\n");
+
+            for (Items i : this.items) {
+                writer.write(i.getName());
+                writer.write(" - $");
+                writer.write(String.format("%.2f", i.getPrice()));
+                writer.write("\n");
+            }
+
+            writer.write("Total: $");
+            writer.write(String.format("%.2f", this.getTotal()));
+
+            writer.close();
+
+        } catch (IOException e) {
+            System.out.println("Receipt not saved.");
+        }
+    }
+    //endregion
+
 }
+

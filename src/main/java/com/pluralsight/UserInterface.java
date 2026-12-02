@@ -42,7 +42,7 @@ public class UserInterface {
             switch (option) {
                 case "1" -> System.out.println("Placeholder");
                 case "2" -> this.addDrink();
-                case "3" -> System.out.println("Placeholder");
+                case "3" -> this.addChipsAndSalsa();
                 case "4" -> System.out.println("Placeholder");
                 case "0" -> ordering = false;
                 default -> System.out.println("Invalid selection.");
@@ -99,6 +99,13 @@ public class UserInterface {
         DrinkChoice drink = new DrinkChoice(selectedDrink, selectedSize);
         this.activeOrder.addItems(drink);
         }
+
+    public void addChipsAndSalsa() {
+        ChipsAndSalsa salsa = new ChipsAndSalsa();
+        this.activeOrder.addItems(salsa);
+        System.out.printf("%.2f", this.activeOrder.getTotal());
+
+    }
 
     }
 

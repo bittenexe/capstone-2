@@ -417,9 +417,22 @@ public class UserInterface {
             }
         }
 
-        //endregion
+        System.out.println("Would you like your entree covered in salsa and queso? Y/N: ");
+
+        String coveredOption = this.scanner.nextLine().trim().toUpperCase();
+
+        if (coveredOption.equals("Y")) {
+            taco.setCovered(true);
+        } else if (coveredOption.equals("N")) {
+            taco.setCovered(false);
+        } else {
+            System.out.println("Invalid selection");
+            return;
+        }
 
         this.activeOrder.addItems(taco);
+        System.out.println(taco.isCovered());
         System.out.printf("Order total: $%.2f%n", this.activeOrder.getTotal());
-    }
-}
+            }
+        }
+

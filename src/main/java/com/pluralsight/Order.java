@@ -34,7 +34,7 @@ public class Order {
     //endregion
 
     //region saveReceipt()
-    public void saveReceipt() {
+    public boolean saveReceipt() {
         LocalDateTime today = LocalDateTime.now();
         DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyyMMdd-HHmmss");
         String fileName = today.format(formatter) + ".txt";
@@ -59,7 +59,9 @@ public class Order {
 
         } catch (IOException e) {
             System.out.println("Receipt not saved.");
+            return false;
         }
+        return true;
     }
     //endregion
 

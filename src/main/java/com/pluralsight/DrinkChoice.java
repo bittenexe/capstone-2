@@ -13,8 +13,9 @@ public class DrinkChoice implements Items {
     //region Getters and Setters
     @Override
     public String getName() {
-        return this.name;
+        return this.size.getName() + " " + this.name;
     }
+
     public Size getSize() {
         return this.size;
     }

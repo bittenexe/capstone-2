@@ -5,7 +5,7 @@ public enum Size {
     MEDIUM("Medium"),
     LARGE("Large");
 
-    private String name;
+    private final String name;
 
     Size(String name) {
         this.name = name;

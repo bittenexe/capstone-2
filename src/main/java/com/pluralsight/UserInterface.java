@@ -3,7 +3,7 @@ package com.pluralsight;
 import java.util.*;
 
 public class UserInterface {
-    private Scanner scanner = new Scanner(System.in);
+    private final Scanner scanner = new Scanner(System.in);
     private Order activeOrder;
 
     //region Home Screen

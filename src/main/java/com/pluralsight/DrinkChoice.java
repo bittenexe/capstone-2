@@ -2,8 +2,8 @@ package com.pluralsight;
 
 public class DrinkChoice implements Items {
 
-    private String name;
-    private Size size;
+    private final String name;
+    private final Size size;
 
     public DrinkChoice(String name, Size size) {
         this.name = name;
@@ -14,10 +14,6 @@ public class DrinkChoice implements Items {
     @Override
     public String getName() {
         return this.size.getName() + " " + this.name;
-    }
-
-    public Size getSize() {
-        return this.size;
     }
 
     @Override

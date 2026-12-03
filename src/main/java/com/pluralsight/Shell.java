@@ -1,6 +1,6 @@
 package com.pluralsight;
 
-public enum ShellType {
+public enum Shell {
     CORN,
     FLOUR,
     HARD,

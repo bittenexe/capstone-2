@@ -1,6 +1,6 @@
 package com.pluralsight;
 
-public enum SalsaType {
+public enum Salsa {
     SALSA_VERDE,
     SALSA_ROJA,
     CHIPOTLE,

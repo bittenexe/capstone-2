@@ -1,6 +1,6 @@
 package com.pluralsight;
 
-public enum TacoType {
+public enum Entree {
     SINGLE,
     PLATE,
     BURRITO,

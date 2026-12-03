@@ -117,6 +117,28 @@ public class UserInterface {
         chips.add(Salsa.HABANERO);
         chips.add(Salsa.EXTRA_HOT);
 
+        int number = 1;
+        for (Salsa flavor : chips) {
+            System.out.println(number + ") " + flavor.getName());
+            number += 1;
+        }
+
+        String salsaOption = this.scanner.nextLine();
+        Salsa selectedSalsa = null;
+
+        switch (salsaOption) {
+            case "1" -> selectedSalsa = chips.get(0);
+            case "2" -> selectedSalsa = chips.get(1);
+            case "3" -> selectedSalsa = chips.get(2);
+            case "4" -> selectedSalsa = chips.get(3);
+            case "5" -> selectedSalsa = chips.get(4);
+            default -> System.out.println("Invalid selection.");
+        }
+
+        if (selectedSalsa == null) {
+            return;
+        }
+
         ChipsAndSalsa chipsAndSalsa = new ChipsAndSalsa(Salsa.SALSA_VERDE);
         this.activeOrder.addItems(chipsAndSalsa);
         System.out.printf("%.2f%n", this.activeOrder.getTotal());

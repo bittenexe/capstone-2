@@ -8,16 +8,13 @@ public class UserInterface {
 
     //region Home Screen
     public void displayHomeScreen() {
-
         boolean running = true;
 
         while (running) {
-            System.out.println(
-                    "Tacolicious\n" +
-                            "1) Place an Order\n" +
-                            "0) Exit");
+            System.out.println("\n===== TACO BELLA-LUGOSI =====");
+            System.out.println("1) Place an Order\n0) Exit");
 
-            String option = this.scanner.nextLine();
+            String option = this.getChoice();
 
             switch (option) {
                 case "1" -> this.displayOrderScreen();
@@ -30,20 +27,21 @@ public class UserInterface {
 
     //region Order Screen
     public void displayOrderScreen() {
-
         this.activeOrder = new Order();
         boolean ordering = true;
 
         while (ordering) {
-            System.out.println(
-                    "\nOrder Menu\n" +
-                            "1) Add Taco\n" +
-                            "2) Add Drink\n" +
-                            "3) Add Chips and Salsa\n" +
-                            "4) Checkout\n" +
-                            "0) Cancel Order");
+            System.out.println("\n===== CURRENT ORDER =====");
+            this.displayOrder();
 
-            String option = this.scanner.nextLine();
+            System.out.println("\n===== THE FEEDING MENU =====\n" +
+                    "1) Add Taco\n" +
+                    "2) Add Drink\n" +
+                    "3) Add Chips and Salsa\n" +
+                    "4) Checkout\n" +
+                    "0) Cancel Order");
+
+            String option = this.getChoice();
 
             switch (option) {
                 case "1" -> this.addTacos();
@@ -54,61 +52,118 @@ public class UserInterface {
                 default -> System.out.println("Invalid selection.");
             }
         }
-
         this.activeOrder = null;
+    }
+    //endregion
+
+    //region Menu Methods
+    private String getChoice() {
+        System.out.print("Choose an option: ");
+        return this.scanner.nextLine().trim().toUpperCase();
+    }
+
+    // Displays any menu made of Strings.
+    private void displayOptions(ArrayList<String> options) {
+        int number = 1;
+        for (String option : options) {
+            System.out.println(number + ") " + option);
+            number += 1;
+        }
+    }
+
+    // Returns a valid menu number. Zero means Back or Done.
+    private int selectNumber(int numberOfOptions) {
+        while (true) {
+            String choice = this.getChoice();
+
+            for (int number = 0; number <= numberOfOptions; number++) {
+                if (choice.equals("" + number)) {
+                    return number;
+                }
+            }
+
+            System.out.println("Invalid selection. Try again.");
+        }
+    }
+
+    private boolean askYesNo(String question) {
+        while (true) {
+            System.out.println(question + " Y/N:");
+            String choice = this.getChoice();
+
+            if (choice.equals("Y")) {
+                return true;
+            } else if (choice.equals("N")) {
+                return false;
+            }
+
+            System.out.println("Invalid selection. Try Y or N.");
+        }
+    }
+
+    private ArrayList<Salsa> getSalsas() {
+        ArrayList<Salsa> sauces = new ArrayList<>();
+        sauces.add(Salsa.SALSA_VERDE);
+        sauces.add(Salsa.SALSA_ROJA);
+        sauces.add(Salsa.CHIPOTLE);
+        sauces.add(Salsa.HABANERO);
+        sauces.add(Salsa.EXTRA_HOT);
+
+        return sauces;
+    }
+
+    private void displaySalsas(ArrayList<Salsa> sauces) {
+        int number = 1;
+
+        for (Salsa sauce : sauces) {
+            System.out.println(number + ") " + sauce.getName());
+            number += 1;
+        }
     }
     //endregion
 
     //region 1 - Add Taco
     public void addTacos() {
 
-        //region Entrée Selection
-        System.out.println(
-                "\nSelect your entree:\n" +
-                        "1) Single Taco - $3.50\n" +
-                        "2) Taco Plate (3) - $5.00\n" +
-                        "3) Burrito - $8.50");
+        //region Entree Selection
+        System.out.println("\nSelect your entree:\n" +
+                "1) Single Taco - $3.50\n" +
+                "2) Taco Plate (3) - $5.00\n" +
+                "3) Burrito - $8.50\n" +
+                "0) Back");
 
-        String tacoOption = this.scanner.nextLine();
+        int option = this.selectNumber(3);
         Entree selectedTaco = null;
 
-        switch (tacoOption) {
-            case "1" -> selectedTaco = Entree.SINGLE;
-            case "2" -> selectedTaco = Entree.PLATE;
-            case "3" -> selectedTaco = Entree.BURRITO;
-            default -> System.out.println("Invalid selection.");
-        }
-
-        if (selectedTaco == null) {
-            return;
+        switch (option) {
+            case 1 -> selectedTaco = Entree.SINGLE;
+            case 2 -> selectedTaco = Entree.PLATE;
+            case 3 -> selectedTaco = Entree.BURRITO;
+            case 0 -> { return; }
         }
         //endregion
 
         //region Shell Selection
-        System.out.println(
-                "\nSelect your shell:\n" +
-                        "1) Corn Shell\n" +
-                        "2) Flour Shell\n" +
-                        "3) Hard Shell\n" +
-                        "4) Bowl");
+        System.out.println("\nSelect your shell:\n" +
+                "1) Corn Shell\n" +
+                "2) Flour Shell\n" +
+                "3) Hard Shell\n" +
+                "4) Bowl\n" +
+                "0) Back");
 
-        String shellOption = this.scanner.nextLine();
+        option = this.selectNumber(4);
         Shell selectedShell = null;
 
-        switch (shellOption) {
-            case "1" -> selectedShell = Shell.CORN;
-            case "2" -> selectedShell = Shell.FLOUR;
-            case "3" -> selectedShell = Shell.HARD;
-            case "4" -> selectedShell = Shell.BOWL;
-            default -> System.out.println("Invalid selection.");
+        switch (option) {
+            case 1 -> selectedShell = Shell.CORN;
+            case 2 -> selectedShell = Shell.FLOUR;
+            case 3 -> selectedShell = Shell.HARD;
+            case 4 -> selectedShell = Shell.BOWL;
+            case 0 -> { return; }
         }
-
-        if (selectedShell == null) {
-            return;
-        }
-        //endregion
 
         Taco taco = new Taco(selectedTaco, selectedShell);
+        //endregion
 
         //region Meat Selection
         ArrayList<String> meats = new ArrayList<>();
@@ -120,44 +175,17 @@ public class UserInterface {
         meats.add("Pescado");
 
         System.out.println("\nSelect your meat:");
+        this.displayOptions(meats);
+        System.out.println("0) Cancel entree");
 
-        int number = 1;
+        option = this.selectNumber(meats.size());
 
-        for (String meat : meats) {
-            System.out.println(number + ") " + meat);
-            number += 1;
-        }
-
-        String meatOption = this.scanner.nextLine();
-        String selectedMeat = null;
-
-        switch (meatOption) {
-            case "1" -> selectedMeat = meats.get(0);
-            case "2" -> selectedMeat = meats.get(1);
-            case "3" -> selectedMeat = meats.get(2);
-            case "4" -> selectedMeat = meats.get(3);
-            case "5" -> selectedMeat = meats.get(4);
-            case "6" -> selectedMeat = meats.get(5);
-            default -> System.out.println("Invalid selection.");
-        }
-
-        if (selectedMeat == null) {
+        if (option == 0) {
             return;
         }
 
-        System.out.println("Would you like extra meat? Y/N:");
-
-        String extraOption = this.scanner.nextLine().trim().toUpperCase();
-        boolean extraMeat = false;
-
-        if (extraOption.equals("Y")) {
-            extraMeat = true;
-        } else if (extraOption.equals("N")) {
-            extraMeat = false;
-        } else {
-            System.out.println("Invalid selection.");
-            return;
-        }
+        String selectedMeat = meats.get(option - 1);
+        boolean extraMeat = this.askYesNo("Would you like extra meat?");
 
         Meat meat = new Meat(selectedMeat, extraMeat, selectedTaco);
         taco.addTopping(meat);
@@ -171,42 +199,17 @@ public class UserInterface {
         cheeses.add("Cheddar");
 
         System.out.println("\nSelect your cheese:");
+        this.displayOptions(cheeses);
+        System.out.println("0) Cancel entree");
 
-        number = 1;
+        option = this.selectNumber(cheeses.size());
 
-        for (String cheese : cheeses) {
-            System.out.println(number + ") " + cheese);
-            number += 1;
-        }
-
-        String cheeseOption = this.scanner.nextLine();
-        String selectedCheese = null;
-
-        switch (cheeseOption) {
-            case "1" -> selectedCheese = cheeses.get(0);
-            case "2" -> selectedCheese = cheeses.get(1);
-            case "3" -> selectedCheese = cheeses.get(2);
-            case "4" -> selectedCheese = cheeses.get(3);
-            default -> System.out.println("Invalid selection.");
-        }
-
-        if (selectedCheese == null) {
+        if (option == 0) {
             return;
         }
 
-        System.out.println("Would you like extra cheese? Y/N:");
-
-        extraOption = this.scanner.nextLine().trim().toUpperCase();
-        boolean extraCheese = false;
-
-        if (extraOption.equals("Y")) {
-            extraCheese = true;
-        } else if (extraOption.equals("N")) {
-            extraCheese = false;
-        } else {
-            System.out.println("Invalid selection.");
-            return;
-        }
+        String selectedCheese = cheeses.get(option - 1);
+        boolean extraCheese = this.askYesNo("Would you like extra cheese?");
 
         Cheese cheese = new Cheese(selectedCheese, extraCheese, selectedTaco);
         taco.addTopping(cheese);
@@ -228,94 +231,49 @@ public class UserInterface {
         boolean hasTopping = false;
 
         while (choosingToppings) {
-
             System.out.println("\nSelect your regular toppings:");
-
-            number = 1;
-
-            for (String topping : regularToppings) {
-                System.out.println(number + ") " + topping);
-                number += 1;
-            }
-
+            this.displayOptions(regularToppings);
             System.out.println("0) Done");
 
-            String toppingOption = this.scanner.nextLine();
-            String selectedTopping = null;
+            option = this.selectNumber(regularToppings.size());
 
-            switch (toppingOption) {
-                case "1" -> selectedTopping = regularToppings.get(0);
-                case "2" -> selectedTopping = regularToppings.get(1);
-                case "3" -> selectedTopping = regularToppings.get(2);
-                case "4" -> selectedTopping = regularToppings.get(3);
-                case "5" -> selectedTopping = regularToppings.get(4);
-                case "6" -> selectedTopping = regularToppings.get(5);
-                case "7" -> selectedTopping = regularToppings.get(6);
-                case "8" -> selectedTopping = regularToppings.get(7);
-                case "9" -> selectedTopping = regularToppings.get(8);
-                case "0" -> choosingToppings = false;
-                default -> System.out.println("Invalid selection.");
-            }
-
-            if (selectedTopping != null) {
-                RegularToppings topping = new RegularToppings(selectedTopping);
+            if (option != 0) {
+                RegularToppings topping = new RegularToppings(regularToppings.get(option - 1));
                 taco.addTopping(topping);
                 hasTopping = true;
-            }
 
-            if (!choosingToppings && !hasTopping) {
+            } else if (hasTopping) {
+                choosingToppings = false;
+
+            } else {
                 System.out.println("Please select at least one topping.");
-                choosingToppings = true;
             }
         }
         //endregion
 
         //region Sauce Selection
-        ArrayList<Salsa> sauces = new ArrayList<>();
-        sauces.add(Salsa.SALSA_VERDE);
-        sauces.add(Salsa.SALSA_ROJA);
-        sauces.add(Salsa.CHIPOTLE);
-        sauces.add(Salsa.HABANERO);
-        sauces.add(Salsa.EXTRA_HOT);
+        ArrayList<Salsa> sauces = this.getSalsas();
 
         boolean choosingSauces = true;
         boolean hasSauce = false;
 
         while (choosingSauces) {
-
             System.out.println("\nSelect your sauces:");
-
-            number = 1;
-
-            for (Salsa sauce : sauces) {
-                System.out.println(number + ") " + sauce.getName());
-                number += 1;
-            }
-
+            this.displaySalsas(sauces);
             System.out.println("0) Done");
 
-            String sauceOption = this.scanner.nextLine();
-            Salsa selectedSauce = null;
+            option = this.selectNumber(sauces.size());
 
-            switch (sauceOption) {
-                case "1" -> selectedSauce = sauces.get(0);
-                case "2" -> selectedSauce = sauces.get(1);
-                case "3" -> selectedSauce = sauces.get(2);
-                case "4" -> selectedSauce = sauces.get(3);
-                case "5" -> selectedSauce = sauces.get(4);
-                case "0" -> choosingSauces = false;
-                default -> System.out.println("Invalid selection.");
-            }
-
-            if (selectedSauce != null) {
-                Sauce sauce = new Sauce(selectedSauce);
+            if (option != 0) {
+                Sauce sauce = new Sauce(sauces.get(option - 1));
                 taco.addTopping(sauce);
                 hasSauce = true;
-            }
 
-            if (!choosingSauces && !hasSauce) {
-                System.out.println("Please select at least one sauce.");
-                choosingSauces = true;
+            } else if (hasSauce) {
+                choosingSauces = false;
+
+            } else {
+                System.out.println("Please select at least one sauce for your taco.");
             }
         }
         //endregion
@@ -329,58 +287,32 @@ public class UserInterface {
         boolean hasSide = false;
 
         while (choosingSides) {
-
             System.out.println("\nSelect your sides:");
-
-            number = 1;
-
-            for (String side : sides) {
-                System.out.println(number + ") " + side);
-                number += 1;
-            }
-
+            this.displayOptions(sides);
             System.out.println("0) Done");
 
-            String sideOption = this.scanner.nextLine();
-            String selectedSide = null;
+            option = this.selectNumber(sides.size());
 
-            switch (sideOption) {
-                case "1" -> selectedSide = sides.get(0);
-                case "2" -> selectedSide = sides.get(1);
-                case "0" -> choosingSides = false;
-                default -> System.out.println("Invalid selection.");
-            }
-
-            if (selectedSide != null) {
-                Sides side = new Sides(selectedSide);
+            if (option != 0) {
+                Sides side = new Sides(sides.get(option - 1));
                 taco.addTopping(side);
                 hasSide = true;
-            }
 
-            if (!choosingSides && !hasSide) {
+            } else if (hasSide) {
+                choosingSides = false;
+
+            } else {
                 System.out.println("Please select at least one side.");
-                choosingSides = true;
             }
         }
         //endregion
 
-        //region Salsa and Queso Coverage
-        System.out.println("Would you like your entree covered in salsa and queso? Y/N: ");
-
-        String coveredOption = this.scanner.nextLine().trim().toUpperCase();
-
-        if (coveredOption.equals("Y")) {
-            taco.setCovered(true);
-        } else if (coveredOption.equals("N")) {
-            taco.setCovered(false);
-        } else {
-            System.out.println("Invalid selection");
-            return;
-        }
+        //region Salsa and Queso
+        boolean covered = this.askYesNo("Would you like your entree covered in salsa and queso?");
+        taco.setCovered(covered);
         //endregion
 
         this.activeOrder.addItems(taco);
-        System.out.printf("Order total: $%.2f%n", this.activeOrder.getTotal());
     }
     //endregion
 
@@ -394,48 +326,33 @@ public class UserInterface {
         beverages.add("Sierra Mist");
 
         System.out.println("\nSelect your drink:");
+        this.displayOptions(beverages);
+        System.out.println("0) Back");
 
-        int number = 1;
+        int option = this.selectNumber(beverages.size());
 
-        for (String drink : beverages) {
-            System.out.println(number + ") " + drink);
-            number += 1;
-        }
-
-        String selection = this.scanner.nextLine();
-        String selectedDrink = "";
-
-        switch (selection) {
-            case "1" -> selectedDrink = beverages.get(0);
-            case "2" -> selectedDrink = beverages.get(1);
-            case "3" -> selectedDrink = beverages.get(2);
-            default -> System.out.println("Invalid selection.");
-        }
-
-        if (selectedDrink.isEmpty()) {
+        if (option == 0) {
             return;
         }
+
+        String selectedDrink = beverages.get(option - 1);
         //endregion
 
         //region Drink Size Selection
-        System.out.println(
-                "\nSelect your drink size:\n" +
-                        "1) Small - $2.00\n" +
-                        "2) Medium - $2.50\n" +
-                        "3) Large - $3.00");
+        System.out.println("\nSelect your drink size:\n" +
+                "1) Small - $2.00\n" +
+                "2) Medium - $2.50\n" +
+                "3) Large - $3.00\n" +
+                "0) Back");
 
-        String sizeOption = this.scanner.nextLine();
+        option = this.selectNumber(3);
         Size selectedSize = null;
 
-        switch (sizeOption) {
-            case "1" -> selectedSize = Size.SMALL;
-            case "2" -> selectedSize = Size.MEDIUM;
-            case "3" -> selectedSize = Size.LARGE;
-            default -> System.out.println("Invalid selection.");
-        }
-
-        if (selectedSize == null) {
-            return;
+        switch (option) {
+            case 1 -> selectedSize = Size.SMALL;
+            case 2 -> selectedSize = Size.MEDIUM;
+            case 3 -> selectedSize = Size.LARGE;
+            case 0 -> { return; }
         }
         //endregion
 
@@ -446,42 +363,28 @@ public class UserInterface {
 
     //region 3 - Add Chips and Salsa
     public void addChipsAndSalsa() {
-
-        ArrayList<Salsa> chips = new ArrayList<>();
-        chips.add(Salsa.SALSA_VERDE);
-        chips.add(Salsa.SALSA_ROJA);
-        chips.add(Salsa.CHIPOTLE);
-        chips.add(Salsa.HABANERO);
-        chips.add(Salsa.EXTRA_HOT);
+        ArrayList<Salsa> chips = this.getSalsas();
 
         System.out.println("\nSelect your salsa:");
+        this.displaySalsas(chips);
+        System.out.println("0) Back");
 
-        int number = 1;
+        int option = this.selectNumber(chips.size());
 
-        for (Salsa flavor : chips) {
-            System.out.println(number + ") " + flavor.getName());
-            number += 1;
-        }
-
-        String salsaOption = this.scanner.nextLine();
-        Salsa selectedSalsa = null;
-
-        switch (salsaOption) {
-            case "1" -> selectedSalsa = chips.get(0);
-            case "2" -> selectedSalsa = chips.get(1);
-            case "3" -> selectedSalsa = chips.get(2);
-            case "4" -> selectedSalsa = chips.get(3);
-            case "5" -> selectedSalsa = chips.get(4);
-            default -> System.out.println("Invalid selection.");
-        }
-
-        if (selectedSalsa == null) {
+        if (option == 0) {
             return;
         }
 
+        Salsa selectedSalsa = chips.get(option - 1);
         ChipsAndSalsa chipsAndSalsa = new ChipsAndSalsa(selectedSalsa);
+
         this.activeOrder.addItems(chipsAndSalsa);
-        System.out.printf("%.2f%n", this.activeOrder.getTotal());
+    }
+    //endregion
+
+    //region Order Summary
+    public void displayOrder() {
+        System.out.print(this.activeOrder.getSummary());
     }
     //endregion
 
@@ -494,31 +397,23 @@ public class UserInterface {
         }
 
         System.out.println("\n===== CHECKOUT =====");
+        this.displayOrder();
 
-        for (Items item : this.activeOrder.getItems()) {
-            System.out.printf("%s - $%.2f%n", item.getName(), item.getPrice());
-        }
+        System.out.println("1) Confirm order\n0) Cancel order");
 
-        System.out.printf("Order total: $%.2f%n", this.activeOrder.getTotal());
+        int option = this.selectNumber(1);
 
-        System.out.println("1) Confirm order");
-        System.out.println("0) Cancel order");
-
-        String checkoutOption = this.scanner.nextLine();
-
-        if (checkoutOption.equals("1")) {
-            if (this.activeOrder.saveReceipt()) {
-                System.out.println("Order confirmed.");
-                return true;
-            }
-            return false;
-        } else if (checkoutOption.equals("0")) {
+        if (option == 0) {
             System.out.println("Order cancelled.");
             return true;
-        } else {
-            System.out.println("Invalid selection.");
-            return false;
         }
+
+        if (this.activeOrder.saveReceipt()) {
+            System.out.println("Order confirmed.");
+            return true;
+        }
+
+        return false;
     }
     //endregion
 }

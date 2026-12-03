@@ -1,12 +1,12 @@
 package com.pluralsight;
 
-import java.lang.reflect.Array;
 import java.util.*;
 
 public class UserInterface {
     private Scanner scanner = new Scanner(System.in);
     private Order activeOrder;
 
+    //region Home Screen
     public void displayHomeScreen() {
 
         boolean running = true;
@@ -26,7 +26,9 @@ public class UserInterface {
             }
         }
     }
+    //endregion
 
+    //region Order Screen
     public void displayOrderScreen() {
 
         this.activeOrder = new Order();
@@ -47,103 +49,17 @@ public class UserInterface {
                 case "1" -> this.addTacos();
                 case "2" -> this.addDrink();
                 case "3" -> this.addChipsAndSalsa();
-                case "4" -> System.out.println("Placeholder");
+                case "4" -> ordering = !this.checkout();
                 case "0" -> ordering = false;
                 default -> System.out.println("Invalid selection.");
             }
         }
+
+        this.activeOrder = null;
     }
+    //endregion
 
-    public void addDrink() {
-
-        ArrayList<String> beverages = new ArrayList<>();
-        beverages.add("Coke");
-        beverages.add("Dr.Pepper");
-        beverages.add("Sierra Mist");
-
-        System.out.println("\nSelect your drink:");
-
-        int number = 1;
-
-        for (String drink : beverages) {
-            System.out.println(number + ") " + drink);
-            number += 1;
-        }
-
-        String selection = this.scanner.nextLine();
-        String selectedDrink = "";
-
-        switch (selection) {
-            case "1" -> selectedDrink = beverages.get(0);
-            case "2" -> selectedDrink = beverages.get(1);
-            case "3" -> selectedDrink = beverages.get(2);
-            default -> System.out.println("Invalid selection.");
-        }
-
-        if (selectedDrink.isEmpty()) {
-            return;
-        }
-
-        System.out.println(
-                "\nSelect your drink size:\n" +
-                        "1) Small - $2.00\n" +
-                        "2) Medium - $2.50\n" +
-                        "3) Large - $3.00");
-
-        String sizeOption = this.scanner.nextLine();
-        Size selectedSize = null;
-
-        switch (sizeOption) {
-            case "1" -> selectedSize = Size.SMALL;
-            case "2" -> selectedSize = Size.MEDIUM;
-            case "3" -> selectedSize = Size.LARGE;
-            default -> System.out.println("Invalid selection.");
-        }
-
-        if (selectedSize == null) {
-            return;
-        }
-
-        DrinkChoice drink = new DrinkChoice(selectedDrink, selectedSize);
-        this.activeOrder.addItems(drink);
-    }
-
-    public void addChipsAndSalsa() {
-
-        ArrayList<Salsa> chips = new ArrayList<>();
-        chips.add(Salsa.SALSA_VERDE);
-        chips.add(Salsa.SALSA_ROJA);
-        chips.add(Salsa.CHIPOTLE);
-        chips.add(Salsa.HABANERO);
-        chips.add(Salsa.EXTRA_HOT);
-
-        int number = 1;
-        for (Salsa flavor : chips) {
-            System.out.println(number + ") " + flavor.getName());
-            number += 1;
-        }
-
-        String salsaOption = this.scanner.nextLine();
-        Salsa selectedSalsa = null;
-
-        switch (salsaOption) {
-            case "1" -> selectedSalsa = chips.get(0);
-            case "2" -> selectedSalsa = chips.get(1);
-            case "3" -> selectedSalsa = chips.get(2);
-            case "4" -> selectedSalsa = chips.get(3);
-            case "5" -> selectedSalsa = chips.get(4);
-            default -> System.out.println("Invalid selection.");
-        }
-
-        if (selectedSalsa == null) {
-            return;
-        }
-
-        ChipsAndSalsa chipsAndSalsa = new ChipsAndSalsa(Salsa.SALSA_VERDE);
-        this.activeOrder.addItems(chipsAndSalsa);
-        System.out.printf("%.2f%n", this.activeOrder.getTotal());
-    }
-
+    //region 1 - Add Taco
     public void addTacos() {
 
         //region Entrée Selection
@@ -446,7 +362,9 @@ public class UserInterface {
                 choosingSides = true;
             }
         }
+        //endregion
 
+        //region Salsa and Queso Coverage
         System.out.println("Would you like your entree covered in salsa and queso? Y/N: ");
 
         String coveredOption = this.scanner.nextLine().trim().toUpperCase();
@@ -459,10 +377,148 @@ public class UserInterface {
             System.out.println("Invalid selection");
             return;
         }
+        //endregion
 
         this.activeOrder.addItems(taco);
-        System.out.println(taco.isCovered());
         System.out.printf("Order total: $%.2f%n", this.activeOrder.getTotal());
-            }
+    }
+    //endregion
+
+    //region 2 - Add Drink
+    public void addDrink() {
+
+        //region Drink Flavor Selection
+        ArrayList<String> beverages = new ArrayList<>();
+        beverages.add("Coke");
+        beverages.add("Dr.Pepper");
+        beverages.add("Sierra Mist");
+
+        System.out.println("\nSelect your drink:");
+
+        int number = 1;
+
+        for (String drink : beverages) {
+            System.out.println(number + ") " + drink);
+            number += 1;
         }
 
+        String selection = this.scanner.nextLine();
+        String selectedDrink = "";
+
+        switch (selection) {
+            case "1" -> selectedDrink = beverages.get(0);
+            case "2" -> selectedDrink = beverages.get(1);
+            case "3" -> selectedDrink = beverages.get(2);
+            default -> System.out.println("Invalid selection.");
+        }
+
+        if (selectedDrink.isEmpty()) {
+            return;
+        }
+        //endregion
+
+        //region Drink Size Selection
+        System.out.println(
+                "\nSelect your drink size:\n" +
+                        "1) Small - $2.00\n" +
+                        "2) Medium - $2.50\n" +
+                        "3) Large - $3.00");
+
+        String sizeOption = this.scanner.nextLine();
+        Size selectedSize = null;
+
+        switch (sizeOption) {
+            case "1" -> selectedSize = Size.SMALL;
+            case "2" -> selectedSize = Size.MEDIUM;
+            case "3" -> selectedSize = Size.LARGE;
+            default -> System.out.println("Invalid selection.");
+        }
+
+        if (selectedSize == null) {
+            return;
+        }
+        //endregion
+
+        DrinkChoice drink = new DrinkChoice(selectedDrink, selectedSize);
+        this.activeOrder.addItems(drink);
+    }
+    //endregion
+
+    //region 3 - Add Chips and Salsa
+    public void addChipsAndSalsa() {
+
+        ArrayList<Salsa> chips = new ArrayList<>();
+        chips.add(Salsa.SALSA_VERDE);
+        chips.add(Salsa.SALSA_ROJA);
+        chips.add(Salsa.CHIPOTLE);
+        chips.add(Salsa.HABANERO);
+        chips.add(Salsa.EXTRA_HOT);
+
+        System.out.println("\nSelect your salsa:");
+
+        int number = 1;
+
+        for (Salsa flavor : chips) {
+            System.out.println(number + ") " + flavor.getName());
+            number += 1;
+        }
+
+        String salsaOption = this.scanner.nextLine();
+        Salsa selectedSalsa = null;
+
+        switch (salsaOption) {
+            case "1" -> selectedSalsa = chips.get(0);
+            case "2" -> selectedSalsa = chips.get(1);
+            case "3" -> selectedSalsa = chips.get(2);
+            case "4" -> selectedSalsa = chips.get(3);
+            case "5" -> selectedSalsa = chips.get(4);
+            default -> System.out.println("Invalid selection.");
+        }
+
+        if (selectedSalsa == null) {
+            return;
+        }
+
+        ChipsAndSalsa chipsAndSalsa = new ChipsAndSalsa(selectedSalsa);
+        this.activeOrder.addItems(chipsAndSalsa);
+        System.out.printf("%.2f%n", this.activeOrder.getTotal());
+    }
+    //endregion
+
+    //region 4 - Checkout
+    public boolean checkout() {
+
+        if (this.activeOrder.isEmpty()) {
+            System.out.println("Your order is empty.");
+            return false;
+        }
+
+        System.out.println("\n===== CHECKOUT =====");
+
+        for (Items item : this.activeOrder.getItems()) {
+            System.out.printf("%s - $%.2f%n", item.getName(), item.getPrice());
+        }
+
+        System.out.printf("Order total: $%.2f%n", this.activeOrder.getTotal());
+
+        System.out.println("1) Confirm order");
+        System.out.println("0) Cancel order");
+
+        String checkoutOption = this.scanner.nextLine();
+
+        if (checkoutOption.equals("1")) {
+            if (this.activeOrder.saveReceipt()) {
+                System.out.println("Order confirmed.");
+                return true;
+            }
+            return false;
+        } else if (checkoutOption.equals("0")) {
+            System.out.println("Order cancelled.");
+            return true;
+        } else {
+            System.out.println("Invalid selection.");
+            return false;
+        }
+    }
+    //endregion
+}

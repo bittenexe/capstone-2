@@ -4,11 +4,12 @@ import java.util.ArrayList;
 
 public class Taco implements Items {
 
-    private TacoType taco;
-    private ShellType shell;
+    private Entree taco;
+    private Shell shell;
     private ArrayList<Toppings> toppings;
+    private boolean covered;
 
-    public Taco(TacoType taco, ShellType shell) {
+    public Taco(Entree taco, Shell shell) {
         this.taco = taco;
         this.shell = shell;
         this.toppings = new ArrayList<>();
@@ -23,7 +24,14 @@ public class Taco implements Items {
 
     }
 
-    //region Getters
+    public boolean isCovered() {
+        return covered;
+    }
+
+    public void setCovered(boolean covered) {
+        this.covered = covered;
+    }
+
     @Override
     public String getName() {
         return this.taco.name();
@@ -34,15 +42,15 @@ public class Taco implements Items {
 
         double totalPrice = 0.00;
 
-        if (this.taco == TacoType.SINGLE) {
+        if (this.taco == Entree.SINGLE) {
             totalPrice = 3.50;
         }
 
-        if (this.taco == TacoType.PLATE) {
+        if (this.taco == Entree.PLATE) {
                 totalPrice = 5.00;
         }
 
-        if (this.taco == TacoType.BURRITO) {
+        if (this.taco == Entree.BURRITO) {
                 totalPrice = 8.50;
         }
 

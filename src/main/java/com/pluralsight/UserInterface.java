@@ -1,5 +1,6 @@
 package com.pluralsight;
 
+import java.lang.reflect.Array;
 import java.util.*;
 
 public class UserInterface {
@@ -109,8 +110,15 @@ public class UserInterface {
 
     public void addChipsAndSalsa() {
 
-        ChipsAndSalsa salsa = new ChipsAndSalsa();
-        this.activeOrder.addItems(salsa);
+        ArrayList<Salsa> chips = new ArrayList<>();
+        chips.add(Salsa.SALSA_VERDE);
+        chips.add(Salsa.SALSA_ROJA);
+        chips.add(Salsa.CHIPOTLE);
+        chips.add(Salsa.HABANERO);
+        chips.add(Salsa.EXTRA_HOT);
+
+        ChipsAndSalsa chipsAndSalsa = new ChipsAndSalsa(Salsa.SALSA_VERDE);
+        this.activeOrder.addItems(chipsAndSalsa);
         System.out.printf("%.2f%n", this.activeOrder.getTotal());
     }
 
@@ -342,7 +350,7 @@ public class UserInterface {
             number = 1;
 
             for (Salsa sauce : sauces) {
-                System.out.println(number + ") " + sauce);
+                System.out.println(number + ") " + sauce.getName());
                 number += 1;
             }
 

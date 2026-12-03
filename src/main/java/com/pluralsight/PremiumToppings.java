@@ -3,9 +3,9 @@ package com.pluralsight;
 public abstract class PremiumToppings extends Toppings {
 
     private boolean extra;
-    private TacoType taco;
+    private Entree taco;
 
-    public PremiumToppings(String name, boolean extra, TacoType taco) {
+    public PremiumToppings(String name, boolean extra, Entree taco) {
         super(name);
 
         this.extra = extra;
@@ -19,10 +19,10 @@ public abstract class PremiumToppings extends Toppings {
     public void setExtra(boolean extra) {
         this.extra = extra;
     }
-    public TacoType getTaco() {
+    public Entree getTaco() {
         return this.taco;
     }
-    public void setTaco(TacoType taco) {
+    public void setTaco(Entree taco) {
         this.taco = taco;
     }
     //endregion

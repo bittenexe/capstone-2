@@ -2,15 +2,17 @@ package com.pluralsight;
 
 public class ChipsAndSalsa implements Items {
 
+    private Salsa salsa;
     private static final double SALSA_PRICE = 1.50;
 
-    public ChipsAndSalsa() {
+    public ChipsAndSalsa(Salsa salsa) {
+        this.salsa = salsa;
     }
 
     //region Getters and Setters
     @Override
     public String getName() {
-        return "Chips and Salsa";
+        return this.salsa.getName();
     }
 
     @Override

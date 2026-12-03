@@ -1,9 +1,19 @@
 package com.pluralsight;
 
 public enum Salsa {
-    SALSA_VERDE,
-    SALSA_ROJA,
-    CHIPOTLE,
-    HABANERO,
-    EXTRA_HOT,
+    SALSA_VERDE("Salsa Verde"),
+    SALSA_ROJA("Salsa Roja"),
+    CHIPOTLE("Chipotle"),
+    HABANERO("Habanero"),
+    EXTRA_HOT("Extra Hot");
+
+    private String name;
+
+    Salsa(String name) {
+        this.name = name;
+    }
+
+    public String getName() {
+        return this.name;
+    }
 }

@@ -8,28 +8,28 @@ class TacoTest {
     // Testing TacoType pricing
    @Test
     public void testSingleTacoPrice() {
-       Taco taco1 = new Taco(TacoType.SINGLE, ShellType.CORN);
+       Taco taco1 = new Taco(Entree.SINGLE, Shell.CORN);
        assertEquals(3.50, taco1.getPrice(), 0.001);
    }
 
     @Test
     public void testPlateTacoPrice() {
-        Taco taco1 = new Taco(TacoType.PLATE, ShellType.FLOUR);
+        Taco taco1 = new Taco(Entree.PLATE, Shell.FLOUR);
         assertEquals(5.00, taco1.getPrice(), 0.001);
     }
 
     @Test
     public void testBurritoPrice () {
-       Taco taco1 = new Taco(TacoType.BURRITO, ShellType.BOWL);
+       Taco taco1 = new Taco(Entree.BURRITO, Shell.BOWL);
        assertEquals(8.50,taco1.getPrice(), 0.001 );
     }
 
     // Creating taco objects and calling addTopping() to pass Meat and Cheese objects as arguments
     @ Test
     public void testTacoWithToppings() {
-       Taco taco1 = new Taco(TacoType.SINGLE, ShellType.CORN);
-       Meat meat1 = new Meat("Carne Asada", false, TacoType.SINGLE);
-       Cheese cheese1 = new Cheese("Queso Fresco", false, TacoType.SINGLE);
+       Taco taco1 = new Taco(Entree.SINGLE, Shell.CORN);
+       Meat meat1 = new Meat("Carne Asada", false, Entree.SINGLE);
+       Cheese cheese1 = new Cheese("Queso Fresco", false, Entree.SINGLE);
 
        taco1.addTopping(meat1);
        taco1.addTopping(cheese1);

@@ -2,10 +2,9 @@ package com.pluralsight;
 
 public class Sauce extends Toppings {
 
-    public Sauce(SalsaType salsa) {
-        super(salsa.name());
+    public Sauce(Salsa salsa) {
+        super(salsa.getName());
     }
-
     //region getPrice()
     @Override
     public double getPrice() {

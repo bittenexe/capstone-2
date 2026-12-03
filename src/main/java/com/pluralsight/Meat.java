@@ -2,7 +2,7 @@ package com.pluralsight;
 
 public class Meat extends PremiumToppings {
 
-    public Meat(String name, boolean extra, TacoType taco) {
+    public Meat(String name, boolean extra, Entree taco) {
         super(name, extra, taco);
 
     }
@@ -11,19 +11,19 @@ public class Meat extends PremiumToppings {
     @Override
     public double getPrice() {
 
-        if (this.getTaco() == TacoType.SINGLE) {
+        if (this.getTaco() == Entree.SINGLE) {
             if (isExtra()) {
                 return 1.00 + .50;
         }
             return 1.00;
 
-        } else if (this.getTaco() == TacoType.PLATE) {
+        } else if (this.getTaco() == Entree.PLATE) {
             if (this.isExtra()) {
                 return 2.00 + 1.00;
             }
             return 2.00;
 
-        } else if (this.getTaco() == TacoType.BURRITO) {
+        } else if (this.getTaco() == Entree.BURRITO) {
             if (this.isExtra()) {
                 return 3.00 + 1.50;
             }

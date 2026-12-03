@@ -65,5 +65,25 @@ public class Order {
     }
     //endregion
 
+    //region getSummary()
+    public String getSummary() {
+        if (this.isEmpty()) {
+            return "Your order is empty.\n";
+        }
+
+        String summary = "";
+
+        for (Items item : this.items) {
+            summary += String.format("%s - $%.2f%n",
+                    item.getName(), item.getPrice());
+        }
+
+        summary += String.format("Order total: $%.2f%n",
+                this.getTotal());
+
+        return summary;
+    }
+    //endregion
+
 }
 

@@ -28,7 +28,7 @@ class OrderTest {
     void testDoubleOrderTotal () {
         Order order2 = new Order();
         DrinkChoice drink2 = new DrinkChoice("Lemonade", Size.SMALL);
-        Taco taco = new Taco(TacoType.SINGLE, ShellType.CORN);
+        Taco taco = new Taco(Entree.SINGLE, Shell.CORN);
 
         order2.addItems(drink2);
         order2.addItems(taco);

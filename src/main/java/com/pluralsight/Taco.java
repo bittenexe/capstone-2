@@ -28,6 +28,7 @@ public class Taco implements Items {
         return covered;
     }
 
+    //region Getters and Setters
     public void setCovered(boolean covered) {
         this.covered = covered;
     }

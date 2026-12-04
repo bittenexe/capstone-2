@@ -1,6 +1,12 @@
-# Taco Bella-Lugosi's
+<h1 align="center">TACO-BELLA LUGOSI'S</h1>
 
-### Rest in queso.
+<p align="center">
+  <em>Serving the living and the undead since twilight.</em>
+</p>
+
+<p align="center">
+  <img src="assets/dracula.gif" alt="Dracula" width="450">
+</p>
 
 A gothic little taqueria where the tacos are to die for, the elixirs are perfectly ordinary soft drinks, and the receipts are proof that capitalism survives death.
 

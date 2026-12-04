@@ -91,4 +91,6 @@ I also learned the value of returning information instead of immediately printin
 
 ---
 
-*Fangs for stopping by. Rest in queso.*
+<p align="center">
+  <em>Fangs for stopping by. Rest in queso. ♱</em>
+</p>

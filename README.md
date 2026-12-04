@@ -18,7 +18,7 @@ Taco Bella-Lugosi's is a Java console-based point-of-sale (POS) application that
 
 ## ♱ A bite of functionality
 
-- Customize a Single Tacomb, 3 Blood Platelet or Buried-to with your choice of ingredients.
+- Customize a Single Tacomb, 3 Blood Platelet or Burried-to with your choice of ingredients.
 - Add extra meat or cheese, with pricing based on the entrée selected.
 - Add Elixirs and Crypts and Salsa with or without an entrée.
 - Review the order, selected toppings, extra portions and total before checkout.

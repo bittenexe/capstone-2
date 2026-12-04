@@ -20,16 +20,34 @@ public class UserInterface {
     public void displayHomeScreen() {
         boolean running = true;
 
+        //region ASCII Main Menu
+
+        // Keeps the home screen running until the user chooses to exit.
         while (running) {
-            System.out.println("\n===== TACO BELLA-LUGOSI =====");
-            System.out.println("1) Place an Order\n0) Exit");
+            System.out.print("""
+
+         /\\                 /\\
+        (  '._   (•.•)   _.'  )
+         `-._ `--/ V \\--' _.-'
+             `---"---"---'
+
+     T A C O  B E L L A - L U G O S I'S
+     ─────────────── ♱ ───────────────
+               Rest in queso.
+
+            1) Invoke an Order
+            0) Banish & Exit
+
+     ─────────────── ♱ ───────────────
+    """);
+
 
             String option = this.getChoice();
 
             switch (option) {
                 case "1" -> this.displayOrderScreen();
                 case "0" -> running = false;
-                default -> System.out.println("Invalid selection.");
+                default -> System.out.println("Oops, a grave mistake. Try again.");
             }
         }
     }
@@ -37,19 +55,36 @@ public class UserInterface {
 
     //region Order Screen
     public void displayOrderScreen() {
+
+        // Has-A relationship: the UI holds an Order object.
+        // A new Order is created each time this screen is opened.
         this.activeOrder = new Order();
         boolean ordering = true;
 
         while (ordering) {
-            System.out.println("\n===== CURRENT ORDER =====");
+            System.out.print("""
+
+─────────────── ♱ ───────────────
+          CURRENT ORDER
+─────────────── ♱ ───────────────
+""");
+
             this.displayOrder();
 
-            System.out.println("\n===== THE FEEDING MENU =====\n" +
-                    "1) Add Tacomb\n" +
-                    "2) Add Elixir\n" +
-                    "3) Add Crypts and Salsa\n" +
-                    "4) Sink Your Teeth In\n" +
-                    "0) Cancel Order");
+            System.out.print("""
+
+    ─────────────── ♱ ───────────────
+            THE FEEDING MENU
+    ─────────────── ♱ ───────────────
+
+    1) Add Tacomb
+    2) Add Elixir
+    3) Add Crypts and Salsa
+    4) Sink Your Teeth In
+    0) Banish the Order
+
+    ─────────────── ♱ ───────────────
+    """);
 
             String option = this.getChoice();
 
@@ -57,11 +92,17 @@ public class UserInterface {
                 case "1" -> this.addTacos();
                 case "2" -> this.addDrink();
                 case "3" -> this.addChipsAndSalsa();
+
+                // Checkout returns true when the order is finished.
+                // ! reverses true to false, ending the ordering loop.
                 case "4" -> ordering = !this.checkout();
+
                 case "0" -> ordering = false;
-                default -> System.out.println("Invalid selection.");
+                default -> System.out.println("Oops, a grave mistake. Try again.");
             }
         }
+
+        // Clears the reference to the previous order.
         this.activeOrder = null;
     }
     //endregion
@@ -75,6 +116,9 @@ public class UserInterface {
     // Displays any menu made of Strings.
     private void displayOptions(ArrayList<String> options) {
         int number = 1;
+
+        // For-each loop: used when I need to visit every item
+        // in a collection without accessing its index.
         for (String option : options) {
             System.out.println(number + ") " + option);
             number += 1;
@@ -83,9 +127,13 @@ public class UserInterface {
 
     // Returns a valid menu number. Zero means Back or Done.
     private int selectNumber(int numberOfOptions) {
+
+        // While loop: I don't know how many attempts the user will need.
         while (true) {
             String choice = this.getChoice();
 
+            // For loop: checks the input against a known range of numbers.
+            // Returning a valid number exits the entire method.
             for (int number = 0; number <= numberOfOptions; number++) {
                 if (choice.equals("" + number)) {
                     return number;
@@ -96,6 +144,8 @@ public class UserInterface {
         }
     }
 
+    // Abstraction: yes/no validation is handled in one reusable method.
+    // Other methods can ask different questions without repeating this logic.
     private boolean askYesNo(String question) {
         while (true) {
             System.out.println(question + " Y/N:");
@@ -111,13 +161,14 @@ public class UserInterface {
         }
     }
 
+    // Reuses the same salsa choices for both Sauce and ChipsAndSalsa.
     private ArrayList<Salsa> getSalsas() {
         ArrayList<Salsa> sauces = new ArrayList<>();
         sauces.add(Salsa.SALSA_VERDE);
         sauces.add(Salsa.SALSA_ROJA);
-        sauces.add(Salsa.PICO_DE_GALLO);
-        sauces.add(Salsa.HABANERO);
         sauces.add(Salsa.CHIPOTLE);
+        sauces.add(Salsa.HABANERO);
+        sauces.add(Salsa.EXTRA_HOT);
 
         return sauces;
     }
@@ -178,6 +229,8 @@ public class UserInterface {
 
         }
 
+        // The constructor receives the selected enums to build a Taco.
+        // The remaining selections will customize this same object.
         Taco taco = new Taco(selectedTaco, selectedShell);
         //endregion
 
@@ -200,9 +253,12 @@ public class UserInterface {
             return;
         }
 
+        // Menu numbers start at 1, but ArrayList indexes start at 0.
         String selectedMeat = meats.get(option - 1);
-        boolean extraMeat = this.askYesNo("\nWould you like extra meat?");
+        boolean extraMeat = this.askYesNo("Would you like extra meat?");
 
+        // Inheritance: Meat inherits shared fields and behavior
+        // from PremiumToppings and Toppings.
         Meat meat = new Meat(selectedMeat, extraMeat, selectedTaco);
         taco.addTopping(meat);
         //endregion
@@ -225,9 +281,12 @@ public class UserInterface {
         }
 
         String selectedCheese = cheeses.get(option - 1);
-        boolean extraCheese = this.askYesNo("\nWould you like extra cheese?");
+        boolean extraCheese = this.askYesNo("Would you like extra cheese?");
 
         Cheese cheese = new Cheese(selectedCheese, extraCheese, selectedTaco);
+
+        // Polymorphism: addTopping() accepts Toppings as a parameter,
+        // allowing different child classes to be added to the same ArrayList.
         taco.addTopping(cheese);
         //endregion
 
@@ -246,6 +305,8 @@ public class UserInterface {
         boolean choosingToppings = true;
         boolean hasTopping = false;
 
+        // While loop: the number of toppings is determined by the customer.
+        // Selecting 0 changes the boolean to false and ends the loop.
         while (choosingToppings) {
             System.out.println("\nSelect your regular toppings:");
             this.displayOptions(regularToppings);
@@ -314,10 +375,16 @@ public class UserInterface {
         //endregion
 
         //region Salsa and Queso
-        boolean covered = this.askYesNo("\nWould you like your entree covered in salsa and queso?");
+        boolean covered = this.askYesNo("Would you like your entree covered in salsa and queso?");
+
+        // Encapsulation: uses a setter to update the Taco's private field
+        // instead of accessing the field directly from the UI.
+        taco.setCovered(covered);
 
         //endregion
 
+        // Polymorphism: Order accepts anything that implements Items.
+        // Taco, DrinkChoice and ChipsAndSalsa share this interface.
         this.activeOrder.addItems(taco);
     }
     //endregion
@@ -390,6 +457,9 @@ public class UserInterface {
 
     //region Order Summary
     public void displayOrder() {
+
+        // Abstraction: Order handles building the summary.
+        // The UI only retrieves and displays the returned String.
         System.out.print(this.activeOrder.getSummary());
     }
     //endregion
@@ -402,7 +472,12 @@ public class UserInterface {
             return false;
         }
 
-        System.out.println("\n===== CHECKOUT =====");
+        System.out.print("""
+
+        ─────────────── ♱ ───────────────
+                    CHECKOUT
+        ─────────────── ♱ ───────────────
+        """);
         this.displayOrder();
 
         System.out.println("1) Confirm order\n0) Cancel order");
@@ -414,6 +489,9 @@ public class UserInterface {
             return true;
         }
 
+        // Separation of responsibilities: Order handles file writing,
+        // while the UI handles customer interaction.
+        // Only exits checkout successfully if the receipt is saved.
         if (this.activeOrder.saveReceipt()) {
             System.out.println("\nOrder confirmed.");
             return true;

@@ -76,14 +76,15 @@ public class Order {
         for (Items item : this.items) {
             summary += String.format("%s - $%.2f%n",
                     item.getName(), item.getPrice());
+            summary += item.getDetails();
         }
 
-        summary += String.format("Order total: $%.2f%n",
+        summary += String.format("%nOrder total: $%.2f%n",
                 this.getTotal());
+        summary += "==============================\n";
 
         return summary;
     }
     //endregion
-
 }
 

@@ -19,6 +19,10 @@ public class ChipsAndSalsa implements Items {
     public double getPrice() {
         return SALSA_PRICE;
     }
+
+    public String getDetails() {
+        return "";
+    }
     //endregion
 }
 

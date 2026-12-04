@@ -15,5 +15,9 @@ public abstract class Toppings {
         this.name = name;
     }
     public abstract double getPrice();
-    //endregion
+
+    public String getDetails() {
+        return this.getName();
+    }
+
 }

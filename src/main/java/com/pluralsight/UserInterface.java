@@ -125,11 +125,11 @@ public class UserInterface {
     //region 1 - Add Taco
     public void addTacos() {
 
-        //region Entree Selection
+        //region Entrée Selection
         System.out.println("\nSelect your entree:\n" +
                 "1) Single Tacomb - $3.50\n" +
-                "2) Blood Platelet (3) - $5.00\n" +
-                "3) Buried-to - $8.50\n" +
+                "2) 3 Blood Platelet - $5.00\n" +
+                "3) Burried-to - $8.50\n" +
                 "0) Back");
 
         int option = this.selectNumber(3);
@@ -144,22 +144,28 @@ public class UserInterface {
         //endregion
 
         //region Shell Selection
-        System.out.println("\nSelect your shell:\n" +
+        Shell selectedShell = null;
+
+        if (selectedTaco == Entree.BURRITO) {
+            selectedShell = Shell.FLOUR;
+            System.out.println("\nAll Burried-tos are laid to rest in a flour tortilla.");
+        } else {    System.out.println("\nSelect your shell:\n" +
                 "1) Corn Shell\n" +
                 "2) Flour Shell\n" +
                 "3) Hard Shell\n" +
                 "4) Bowl\n" +
                 "0) Back");
 
-        option = this.selectNumber(4);
-        Shell selectedShell = null;
+            option = this.selectNumber(4);
 
-        switch (option) {
-            case 1 -> selectedShell = Shell.CORN;
-            case 2 -> selectedShell = Shell.FLOUR;
-            case 3 -> selectedShell = Shell.HARD;
-            case 4 -> selectedShell = Shell.BOWL;
-            case 0 -> { return; }
+            switch (option) {
+                case 1 -> selectedShell = Shell.CORN;
+                case 2 -> selectedShell = Shell.FLOUR;
+                case 3 -> selectedShell = Shell.HARD;
+                case 4 -> selectedShell = Shell.BOWL;
+                case 0 -> { return; }
+            }
+
         }
 
         Taco taco = new Taco(selectedTaco, selectedShell);

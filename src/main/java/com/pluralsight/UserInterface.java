@@ -185,7 +185,7 @@ public class UserInterface {
         }
 
         String selectedMeat = meats.get(option - 1);
-        boolean extraMeat = this.askYesNo("Would you like extra meat?");
+        boolean extraMeat = this.askYesNo("\nWould you like extra meat?");
 
         Meat meat = new Meat(selectedMeat, extraMeat, selectedTaco);
         taco.addTopping(meat);
@@ -209,7 +209,7 @@ public class UserInterface {
         }
 
         String selectedCheese = cheeses.get(option - 1);
-        boolean extraCheese = this.askYesNo("Would you like extra cheese?");
+        boolean extraCheese = this.askYesNo("\nWould you like extra cheese?");
 
         Cheese cheese = new Cheese(selectedCheese, extraCheese, selectedTaco);
         taco.addTopping(cheese);
@@ -308,8 +308,8 @@ public class UserInterface {
         //endregion
 
         //region Salsa and Queso
-        boolean covered = this.askYesNo("Would you like your entree covered in salsa and queso?");
-        taco.setCovered(covered);
+        boolean covered = this.askYesNo("\nWould you like your entree covered in salsa and queso?");
+
         //endregion
 
         this.activeOrder.addItems(taco);

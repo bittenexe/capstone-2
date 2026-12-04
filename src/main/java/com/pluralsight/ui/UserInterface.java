@@ -1,4 +1,14 @@
-package com.pluralsight;
+package com.pluralsight.ui;
+
+import com.pluralsight.enums.Entree;
+import com.pluralsight.enums.Salsa;
+import com.pluralsight.enums.Shell;
+import com.pluralsight.enums.Size;
+import com.pluralsight.ordering.ChipsAndSalsa;
+import com.pluralsight.ordering.DrinkChoice;
+import com.pluralsight.ordering.Order;
+import com.pluralsight.ordering.Taco;
+import com.pluralsight.toppings.*;
 
 import java.util.*;
 
@@ -105,9 +115,9 @@ public class UserInterface {
         ArrayList<Salsa> sauces = new ArrayList<>();
         sauces.add(Salsa.SALSA_VERDE);
         sauces.add(Salsa.SALSA_ROJA);
-        sauces.add(Salsa.CHIPOTLE);
+        sauces.add(Salsa.PICO_DE_GALLO);
         sauces.add(Salsa.HABANERO);
-        sauces.add(Salsa.EXTRA_HOT);
+        sauces.add(Salsa.CHIPOTLE);
 
         return sauces;
     }
@@ -388,7 +398,7 @@ public class UserInterface {
     public boolean checkout() {
 
         if (this.activeOrder.isEmpty()) {
-            System.out.println("Your order is empty.");
+            System.out.println("\nYou must add an item before checking out.");
             return false;
         }
 
@@ -405,7 +415,7 @@ public class UserInterface {
         }
 
         if (this.activeOrder.saveReceipt()) {
-            System.out.println("Order confirmed.");
+            System.out.println("\nOrder confirmed.");
             return true;
         }
 

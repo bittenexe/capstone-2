@@ -1,4 +1,6 @@
-package com.pluralsight;
+package com.pluralsight.toppings;
+
+import com.pluralsight.enums.Salsa;
 
 public class Sauce extends Toppings {
 

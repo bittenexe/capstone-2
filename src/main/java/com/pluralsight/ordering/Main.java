@@ -1,4 +1,6 @@
-package com.pluralsight;
+package com.pluralsight.ordering;
+
+import com.pluralsight.ui.UserInterface;
 
 public class Main {
     public static void main(String[] args) {

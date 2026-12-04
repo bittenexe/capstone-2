@@ -1,4 +1,6 @@
-package com.pluralsight;
+package com.pluralsight.ordering;
+
+import com.pluralsight.enums.Size;
 
 public class DrinkChoice implements Items {
 

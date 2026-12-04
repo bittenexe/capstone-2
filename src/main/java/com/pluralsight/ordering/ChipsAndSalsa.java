@@ -1,4 +1,6 @@
-package com.pluralsight;
+package com.pluralsight.ordering;
+
+import com.pluralsight.enums.Salsa;
 
 public class ChipsAndSalsa implements Items {
 
@@ -12,7 +14,7 @@ public class ChipsAndSalsa implements Items {
     //region Getters and Setters
     @Override
     public String getName() {
-        return ("Crypts and Salsa -" + this.salsa.getName());
+        return "Crypts and Salsa (" + this.salsa.getName() + ")";
     }
 
     @Override

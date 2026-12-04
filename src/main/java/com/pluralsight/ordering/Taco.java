@@ -1,4 +1,8 @@
-package com.pluralsight;
+package com.pluralsight.ordering;
+
+import com.pluralsight.enums.Entree;
+import com.pluralsight.enums.Shell;
+import com.pluralsight.toppings.Toppings;
 
 import java.util.ArrayList;
 

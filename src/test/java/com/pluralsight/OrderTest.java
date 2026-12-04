@@ -1,5 +1,11 @@
 package com.pluralsight;
 
+import com.pluralsight.enums.Entree;
+import com.pluralsight.enums.Shell;
+import com.pluralsight.enums.Size;
+import com.pluralsight.ordering.DrinkChoice;
+import com.pluralsight.ordering.Order;
+import com.pluralsight.ordering.Taco;
 import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
 

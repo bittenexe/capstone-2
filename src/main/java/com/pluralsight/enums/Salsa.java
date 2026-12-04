@@ -1,11 +1,11 @@
-package com.pluralsight;
+package com.pluralsight.enums;
 
 public enum Salsa {
     SALSA_VERDE("Salsa Verde"),
     SALSA_ROJA("Salsa Roja"),
-    CHIPOTLE("Chipotle"),
+    PICO_DE_GALLO("Pico de Gallo"),
     HABANERO("Habanero"),
-    EXTRA_HOT("Extra Hot");
+    CHIPOTLE("Chipotle");
 
     private String name;
 

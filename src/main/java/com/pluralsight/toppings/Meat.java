@@ -1,4 +1,6 @@
-package com.pluralsight;
+package com.pluralsight.toppings;
+
+import com.pluralsight.enums.Entree;
 
 public class Meat extends PremiumToppings {
 

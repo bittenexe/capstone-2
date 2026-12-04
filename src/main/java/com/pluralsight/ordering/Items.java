@@ -1,4 +1,4 @@
-package com.pluralsight;
+package com.pluralsight.ordering;
 
 public interface Items {
 

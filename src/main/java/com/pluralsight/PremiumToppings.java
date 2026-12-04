@@ -16,14 +16,25 @@ public abstract class PremiumToppings extends Toppings {
     public boolean isExtra() {
         return this.extra;
     }
+
     public void setExtra(boolean extra) {
         this.extra = extra;
     }
+
     public Entree getTaco() {
         return this.taco;
     }
+
     public void setTaco(Entree taco) {
         this.taco = taco;
+    }
+
+    @Override
+    public String getDetails() {
+        if (this.isExtra()) {
+            return this.getName() + " (Extra)";
+        }
+        return this.getName();
     }
     //endregion
 }

@@ -28,7 +28,7 @@ public class Taco implements Items {
     //region Getters and Setters
     @Override
     public String getName() {
-        return this.taco.name();
+        return this.taco.getName();
     }
 
     @Override

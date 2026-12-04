@@ -35,10 +35,10 @@ public class UserInterface {
             this.displayOrder();
 
             System.out.println("\n===== THE FEEDING MENU =====\n" +
-                    "1) Add Taco\n" +
-                    "2) Add Drink\n" +
-                    "3) Add Chips and Salsa\n" +
-                    "4) Checkout\n" +
+                    "1) Add Tacomb\n" +
+                    "2) Add Elixir\n" +
+                    "3) Add Crypts and Salsa\n" +
+                    "4) Sink Your Teeth In\n" +
                     "0) Cancel Order");
 
             String option = this.getChoice();
@@ -127,9 +127,9 @@ public class UserInterface {
 
         //region Entree Selection
         System.out.println("\nSelect your entree:\n" +
-                "1) Single Taco - $3.50\n" +
-                "2) Taco Plate (3) - $5.00\n" +
-                "3) Burrito - $8.50\n" +
+                "1) Single Tacomb - $3.50\n" +
+                "2) Blood Platelet (3) - $5.00\n" +
+                "3) Buried-to - $8.50\n" +
                 "0) Back");
 
         int option = this.selectNumber(3);
@@ -240,14 +240,10 @@ public class UserInterface {
             if (option != 0) {
                 RegularToppings topping = new RegularToppings(regularToppings.get(option - 1));
                 taco.addTopping(topping);
-                hasTopping = true;
-
-            } else if (hasTopping) {
-                choosingToppings = false;
-
             } else {
-                System.out.println("Please select at least one topping.");
+                choosingToppings = false;
             }
+
         }
         //endregion
 
@@ -255,7 +251,7 @@ public class UserInterface {
         ArrayList<Salsa> sauces = this.getSalsas();
 
         boolean choosingSauces = true;
-        boolean hasSauce = false;
+
 
         while (choosingSauces) {
             System.out.println("\nSelect your sauces:");
@@ -267,14 +263,12 @@ public class UserInterface {
             if (option != 0) {
                 Sauce sauce = new Sauce(sauces.get(option - 1));
                 taco.addTopping(sauce);
-                hasSauce = true;
 
-            } else if (hasSauce) {
-                choosingSauces = false;
 
             } else {
-                System.out.println("Please select at least one sauce for your taco.");
+                (choosingSauces) = false;
             }
+
         }
         //endregion
 
@@ -296,13 +290,9 @@ public class UserInterface {
             if (option != 0) {
                 Sides side = new Sides(sides.get(option - 1));
                 taco.addTopping(side);
-                hasSide = true;
-
-            } else if (hasSide) {
-                choosingSides = false;
-
             } else {
-                System.out.println("Please select at least one side.");
+                (choosingSides) = false;
+
             }
         }
         //endregion

@@ -66,7 +66,7 @@ public class Taco implements Items {
         String details = "  Shell: " + this.shell.getName() + "\n";
 
         for (Toppings topping : this.toppings) {
-            details += "  " + topping.getName() + "\n";
+            details += "  " + topping.getDetails() + "\n";
         }
 
         if (this.isCovered()) {
@@ -77,8 +77,9 @@ public class Taco implements Items {
 
         return details;
     }
-}
     //endregion
+}
+
 
 
 

@@ -37,7 +37,7 @@ public class Order {
     public boolean saveReceipt() {
         LocalDateTime today = LocalDateTime.now();
         DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyyMMdd-HHmmss");
-        String fileName = today.format(formatter) + ".txt";
+        String fileName = "receipts/" + today.format(formatter) + ".txt";
 
         try {
             FileWriter fileWriter = new FileWriter(fileName);
@@ -45,15 +45,7 @@ public class Order {
 
             writer.write("Taco Bella-Lugosi's\n");
 
-            for (Items i : this.items) {
-                writer.write(i.getName());
-                writer.write(" - $");
-                writer.write(String.format("%.2f", i.getPrice()));
-                writer.write("\n");
-            }
-
-            writer.write("Total: $");
-            writer.write(String.format("%.2f", this.getTotal()));
+            writer.write(this.getSummary());
 
             writer.close();
 

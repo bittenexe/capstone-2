@@ -2,10 +2,9 @@ package com.pluralsight.enums;
 
 public enum Shell {
     CORN("Corn"),
-     FLOUR("Flour"),
-     HARD("Hard"),
-      BOWL("Bowl");
-
+    FLOUR("Flour"),
+    HARD("Hard"),
+    BOWL("Bowl");
 
       private final String name;
 

@@ -28,6 +28,12 @@ public class DrinkChoice implements Items {
         }
         return 0;
     }
+
+    public String getDetails() {
+    return "";
+    }
+
+
     //endregion
 
 }

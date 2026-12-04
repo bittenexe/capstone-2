@@ -8,7 +8,7 @@
   <img src="assets/dracula.gif" alt="Dracula" width="450">
 </p>
 
-A gothic little taqueria where the tacos are to die for, the elixirs are perfectly ordinary soft drinks, and the receipts are proof that capitalism survives death.
+A little taqueria where the tacos are to die for, the elixirs are perfectly ordinary soft drinks, and the receipts are proof that capitalism survives death.
 
 Taco Bella-Lugosi's is a Java console-based point-of-sale (POS) application that allows customers to customize entrées, add drinks and sides, review their orders, and generate detailed, timestamped receipts.
 

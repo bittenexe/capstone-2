@@ -1,7 +1,17 @@
 package com.pluralsight;
 
 public enum Entree {
-    SINGLE,
-    PLATE,
-    BURRITO,
+    SINGLE("Single Tacomb"),
+    PLATE("3 Blood Platelet"),
+    BURRITO("Buried-to");
+
+    private String name;
+
+    Entree(String name) {
+        this.name = name;
+    }
+
+    public String getName() {
+        return this.name;
+    }
 }

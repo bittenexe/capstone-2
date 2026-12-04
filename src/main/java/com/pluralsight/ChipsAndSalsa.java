@@ -12,7 +12,7 @@ public class ChipsAndSalsa implements Items {
     //region Getters and Setters
     @Override
     public String getName() {
-        return this.salsa.getName();
+        return ("Crypts and Salsa -" + this.salsa.getName());
     }
 
     @Override
